@@ -8,7 +8,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Urbanist:wght@300;400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="/app.css">
   <script src="/vendor/qrcode.js" defer></script>
   <script src="/app.js" defer></script>
@@ -16,52 +16,42 @@
 <body>
   <a class="skip" href="#kasir">Lewati ke kasir</a>
 
-  <div class="shell">
+  <div class="frame">
     <header class="top">
       <a class="logo" href="#" aria-label="qris-sim, ke atas">
-        <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4z"/><path d="M14 4h6v6h-6z"/><path d="M4 14h6v6H4z"/><path d="M14 14h2v2h-2z"/><path d="M18 18h2v2h-2z"/></svg></span>
+        <svg class="logo-mark" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 3h9v9H3zM18 3h9v9h-9zM3 18h9v9H3z" fill="#0b0b0c"/><path d="M18 18h4v4h-4zM23 23h4v4h-4z" fill="#ffe100"/></svg>
         <span class="logo-name">qris-sim</span>
       </a>
-      <p class="live" id="live" role="status"><span class="dot" aria-hidden="true"></span><span id="live-text">Menghubungkan…</span></p>
+      <nav class="tabs-nav" aria-label="Bagian konsol">
+        <a href="#kasir" class="aktif">Kasir</a><a href="#hp">HP pembayar</a><a href="#webhook">Webhook</a><a href="#payload">Payload</a>
+      </nav>
       <div class="top-right">
-        <a class="gh" href="https://github.com/KADAFERHIDUP/qris-sim" aria-label="Kode di GitHub" title="Kode di GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/><path d="M13.5 5l-3 14"/></svg></a>
+        <a class="bulat" href="https://github.com/KADAFERHIDUP/qris-sim" aria-label="Kode di GitHub" title="Kode di GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/><path d="M13.5 5l-3 14"/></svg></a>
         <span class="avatar" title="Ahmad Umraithi" aria-label="Ahmad Umraithi">AU</span>
       </div>
     </header>
 
-    <section class="hero" aria-labelledby="hero-h">
-      <div>
-        <h1 id="hero-h">Tagih di kasir,<br><mark>bayar dari HP.</mark></h1>
-        <p class="lede">Buat tagihan QRIS di kasir, bayar dengan PIN dari HP, lalu lihat webhook bertanda tangan HMAC sampai ke server merchant.</p>
+    <section class="judul" aria-labelledby="hero-h">
+      <h1 id="hero-h">Tagih di kasir, bayar dari HP</h1>
+      <div class="judul-kanan">
+        <p class="live" id="live" role="status"><span class="dot" aria-hidden="true"></span><span id="live-text">Menghubungkan…</span></p>
+        <a class="pil" href="#kasir">Buat tagihan</a>
       </div>
-      <svg class="hero-art" viewBox="0 0 460 220" aria-hidden="true">
-        <defs>
-          <linearGradient id="qs-paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef3e6"/></linearGradient>
-          <linearGradient id="qs-ph" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9ff9c"/><stop offset=".55" stop-color="#b8ec2c"/><stop offset="1" stop-color="#6fb515"/></linearGradient>
-          <linearGradient id="qs-edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fc31c"/><stop offset="1" stop-color="#3f7a0c"/></linearGradient>
-        </defs>
-        <g transform="translate(60 26) rotate(-7)">
-          <rect width="150" height="178" rx="18" fill="url(#qs-paper)" stroke="#dfe7d2" stroke-width="2"/>
-          <rect x="45" y="16" width="60" height="9" rx="4.5" fill="#cfe89a"/>
-          <g fill="#141811" transform="translate(31 38)">
-            <rect width="26" height="26" rx="4"/><rect x="62" width="26" height="26" rx="4"/><rect y="62" width="26" height="26" rx="4"/>
-            <rect x="34" y="6" width="8" height="8"/><rect x="34" y="34" width="20" height="8"/><rect x="62" y="34" width="8" height="20"/>
-            <rect x="34" y="62" width="8" height="26"/><rect x="50" y="70" width="18" height="8"/><rect x="74" y="62" width="14" height="14"/><rect x="62" y="80" width="8" height="8"/>
-          </g>
-          <g fill="#ffffff" transform="translate(31 38)"><rect x="7" y="7" width="12" height="12" rx="2"/><rect x="69" y="7" width="12" height="12" rx="2"/><rect x="7" y="69" width="12" height="12" rx="2"/></g>
-          <rect x="35" y="140" width="80" height="14" rx="7" fill="#c4f135"/>
-        </g>
-        <g transform="translate(262 22) rotate(9)">
-          <rect x="7" y="9" width="112" height="190" rx="24" fill="url(#qs-edge)"/>
-          <rect width="112" height="190" rx="24" fill="#141811"/>
-          <rect x="8" y="8" width="96" height="174" rx="18" fill="url(#qs-ph)"/>
-          <rect x="22" y="30" width="44" height="8" rx="4" fill="#1d2a08" opacity=".5"/>
-          <rect x="22" y="44" width="62" height="14" rx="7" fill="#1d2a08"/>
-          <circle cx="56" cy="118" r="24" fill="#1d2a08"/>
-          <path d="M45 118l8 8 14-16" stroke="#c4f135" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        </g>
-      </svg>
-      <div class="hero-cta"><a class="btn hero-btn" href="#kasir">Buat tagihan</a></div>
+    </section>
+
+    <section class="promo" aria-label="Yang disimulasikan">
+      <article class="ubin">
+        <svg viewBox="0 0 160 110" aria-hidden="true"><path d="M0 0h160v38c-30 22-52-8-80 10S28 74 0 58z" fill="#0b0b0c"/><g transform="translate(96 22)"><rect width="40" height="40" rx="6" fill="#fff"/><path d="M7 7h10v10H7zM23 7h10v10H23zM7 23h10v10H7zM23 23h4v4h-4zM29 29h4v4h-4z" fill="#0b0b0c"/></g></svg>
+        <p>Payload EMVCo dengan CRC16</p>
+      </article>
+      <article class="ubin">
+        <svg viewBox="0 0 160 110" aria-hidden="true"><path d="M0 0h160v62c-24-26-50 10-82-6S26 30 0 46z" fill="#0b0b0c"/><circle cx="58" cy="34" r="22" fill="#fff"/><text x="58" y="40" text-anchor="middle" font-family="Urbanist, sans-serif" font-weight="800" font-size="15" fill="#0b0b0c">PIN</text></svg>
+        <p>Bayar dengan PIN 6 digit</p>
+      </article>
+      <article class="ubin">
+        <svg viewBox="0 0 160 110" aria-hidden="true"><path d="M44 0h116v110c-30-10-20-44-54-50S50 26 44 0z" fill="#0b0b0c"/><circle cx="116" cy="34" r="20" fill="#ffe100"/><path d="M106 34l7 7 13-14" stroke="#0b0b0c" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <p>Webhook bertanda tangan HMAC</p>
+      </article>
     </section>
 
   <main class="counter">
@@ -133,7 +123,7 @@
     </section>
 
     <!-- ============ HP pembayar -->
-    <section class="payer card" aria-labelledby="hp-h">
+    <section class="payer card" id="hp" aria-labelledby="hp-h">
       <h2 id="hp-h" class="zone-title">HP pembayar</h2>
       <div class="phone">
         <div class="screen">
@@ -207,7 +197,7 @@
   </main>
 
   <!-- ============ Webhook -->
-  <section class="wire card" aria-labelledby="wire-h">
+  <section class="wire card" id="webhook" aria-labelledby="wire-h">
     <div class="wire-head">
       <div>
         <h2 id="wire-h" class="zone-title">Webhook</h2>
@@ -228,7 +218,7 @@
   </section>
 
   <!-- ============ Isi payload -->
-  <section class="anatomy card" aria-labelledby="anat-h">
+  <section class="anatomy card" id="payload" aria-labelledby="anat-h">
     <h2 id="anat-h" class="zone-title">Isi payload</h2>
     <p class="wire-sub">QRIS adalah deretan data object EMVCo: dua digit tag, dua digit panjang, lalu isinya. Empat karakter terakhir adalah CRC16 dari semua yang di depannya.</p>
     <div class="raw" id="raw" hidden><code id="raw-code"></code></div>

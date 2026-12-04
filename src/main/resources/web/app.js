@@ -585,5 +585,17 @@
     }
   }
 
+  // ---------------------------------------------------------------- tab aktif di navigasi atas mengikuti bagian yang terlihat
+  const tautan = [...document.querySelectorAll('.tabs-nav a')];
+  if ('IntersectionObserver' in window && tautan.length) {
+    const io = new IntersectionObserver((entri) => {
+      for (const e of entri) {
+        if (!e.isIntersecting) continue;
+        for (const a of tautan) a.classList.toggle('aktif', a.getAttribute('href') === `#${e.target.id}`);
+      }
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    for (const a of tautan) { const t = document.getElementById(a.getAttribute('href').slice(1)); if (t) io.observe(t); }
+  }
+
   boot();
 })();
